@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Quest for the Mesh</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="title" class="screen">
+    <h1>THE QUEST FOR THE MESH</h1>
+    <p class="sub">An Anime Action Adventure</p>
+    <button class="btn" onclick="Game.start()">PLAY</button>
+    <div class="hint">
+        <p>WASD / Arrow Keys = Move | F or J = Attack | K = Special | Y = Shoot</p>
+        <p>Space = Dash/Dodge | V = Domain Expansion | E = Interact | B = Shop</p>
+        <p>1/2 = Switch Weapon | Cheat: ↑↑↓↓←→←→ B A = Skip to Boss</p>
+    </div>
+</div>
+
+<div id="hud">
+    <div class="hud-bars">
+        <div class="bar-label">HP</div>
+        <div class="bar-bg"><div id="hp-bar"></div></div>
+        <div class="bar-label">SP</div>
+        <div class="bar-bg sp"><div id="sp-bar"></div></div>
+    </div>
+    <div id="hud-info">Lv.1 | $5000 | ⚔️ Katana</div>
+    <div id="quest-box"></div>
+    <div id="combo-counter"></div>
+</div>
+
+<div id="dialogue-box">
+    <div id="dlg-portrait"></div>
+    <div id="dlg-content">
+        <div id="dlg-name"></div>
+        <div id="dlg-text"></div>
+    </div>
+    <div id="dlg-skip">[ Space to continue ]</div>
+</div>
+
+<div id="shop-panel"></div>
+<div id="notif"><h2></h2><p></p></div>
+<div id="msgs"></div>
+
+<script src="game2d.js"></script>
+</body>
+</html>

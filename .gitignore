@@ -1,0 +1,6 @@
+accounts.json
+__pycache__/
+*.pyc
+.vscode/
+.env
+The Quest for the Mesh/
