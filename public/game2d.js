@@ -54,25 +54,38 @@ var pickups = [];
 
 // === MISSIONS ===
 var missions = [
-    { t: 'The Beginning', d: 'Talk to Master Kai', done: false, npc: 'Master Kai' },
-    { t: 'First Blood', d: 'Defeat 5 street thugs', done: false, k: 0, kn: 5 },
-    { t: 'Cursed Energy Awakening', d: 'Enter the purple portal', done: false, portal: 0 },
-    { t: 'The Informant', d: 'Find Shadow (far east)', done: false, npc: 'Shadow' },
-    { t: 'Miraculous Jewel #1', d: 'Collect the blue jewel', done: false, jewel: 0 },
-    { t: 'Street Race', d: 'Drive a Lambo past 4500', done: false, loc: 4500 },
-    { t: 'Gang War', d: 'Defeat 10 enemies', done: false, k: 0, kn: 10 },
-    { t: 'Domain Expansion: Void Gate', d: 'Enter the red portal', done: false, portal: 1 },
-    { t: 'The Blade Queen', d: 'Talk to Blade Queen', done: false, npc: 'Blade Queen' },
-    { t: 'Miraculous Jewel #2', d: 'Collect the green jewel', done: false, jewel: 1 },
-    { t: 'Prove Your Worth', d: 'Defeat 15 enemies', done: false, k: 0, kn: 15 },
-    { t: 'Cursed Energy Surge', d: 'Enter the blue portal', done: false, portal: 2 },
-    { t: 'The Arms Dealer', d: 'Talk to Vex', done: false, npc: 'Vex' },
-    { t: 'Miraculous Jewel #3', d: 'Collect the gold jewel', done: false, jewel: 2 },
-    { t: 'Massacre', d: 'Defeat 20 enemies', done: false, k: 0, kn: 20 },
-    { t: 'Domain Expansion: Infinite Abyss', d: 'Enter the gold portal', done: false, portal: 3 },
-    { t: 'The Oracle', d: 'Talk to Oracle', done: false, npc: 'Oracle' },
-    { t: 'Road to the End', d: 'Reach the arena (5500+)', done: false, loc: 5500 },
-    { t: 'FINAL BOSS: The Mesh Master', d: 'Defeat the Mesh Master', done: false, boss: true, k: 0, kn: 1 },
+    // === ACT 1: THE AWAKENING ===
+    { t: 'The Awakening', d: 'Talk to Master Kai', done: false, npc: 'Master Kai', act: 1 },
+    { t: 'Training', d: 'Defeat 3 enemies to prove yourself', done: false, k: 0, kn: 3, act: 1 },
+    { t: 'First Cursed Energy', d: 'Enter the purple portal', done: false, portal: 0, act: 1 },
+    { t: 'Power Rising', d: 'Defeat 5 more enemies with your new power', done: false, k: 0, kn: 5, act: 1 },
+    { t: 'The Blue Jewel', d: 'Collect the Miraculous Blue Jewel', done: false, jewel: 0, act: 1 },
+    { t: 'Seek the Informant', d: 'Find Shadow in the east', done: false, npc: 'Shadow', act: 1 },
+
+    // === ACT 2: THE CURSED DESERT ===
+    { t: 'Into the Desert', d: 'Enter the red portal (Domain: Void Gate)', done: false, portal: 1, act: 2 },
+    { t: 'Desert Warlords', d: 'Defeat 8 desert enemies', done: false, k: 0, kn: 8, act: 2 },
+    { t: 'The Green Jewel', d: 'Collect the Miraculous Green Jewel', done: false, jewel: 1, act: 2 },
+    { t: 'Speed Trial', d: 'Drive a Lambo past the 3000 mark', done: false, loc: 3000, act: 2 },
+    { t: 'Blade Queen\'s Test', d: 'Talk to Blade Queen', done: false, npc: 'Blade Queen', act: 2 },
+    { t: 'Blade Queen\'s Challenge', d: 'Defeat 12 enemies without stopping', done: false, k: 0, kn: 12, act: 2 },
+
+    // === ACT 3: THE CRYSTAL CAVES ===
+    { t: 'Crystal Depths', d: 'Enter the blue portal (Cursed Surge)', done: false, portal: 2, act: 3 },
+    { t: 'Crystal Guardians', d: 'Defeat 10 crystal enemies', done: false, k: 0, kn: 10, act: 3 },
+    { t: 'The Gold Jewel', d: 'Collect the Miraculous Gold Jewel', done: false, jewel: 2, act: 3 },
+    { t: 'Arms Deal', d: 'Talk to Vex the arms dealer', done: false, npc: 'Vex', act: 3 },
+    { t: 'Massacre Protocol', d: 'Defeat 15 enemies', done: false, k: 0, kn: 15, act: 3 },
+    { t: 'The Oracle Speaks', d: 'Find and talk to the Oracle', done: false, npc: 'Oracle', act: 3 },
+
+    // === ACT 4: THE INFINITE ABYSS ===
+    { t: 'The Final Portal', d: 'Enter the gold portal (Domain: Infinite Abyss)', done: false, portal: 3, act: 4 },
+    { t: 'Abyss Demons', d: 'Defeat 14 abyss enemies', done: false, k: 0, kn: 14, act: 4 },
+    { t: 'Total Carnage', d: 'Defeat 20 more enemies', done: false, k: 0, kn: 20, act: 4 },
+    { t: 'Race to the Arena', d: 'Reach position 5500', done: false, loc: 5500, act: 4 },
+
+    // === ACT 5: THE FINAL BATTLE ===
+    { t: 'FINAL BOSS: The Mesh Master', d: 'Defeat the Mesh Master in combat', done: false, boss: true, k: 0, kn: 1, act: 5 },
 ];
 var curMission = 0;
 var boss = null;
@@ -122,42 +135,6 @@ function handleKey(code) {
     if (code === 'Digit1') P.weapon = (P.weapon + 1) % weapons.length;
     if (code === 'Digit2') P.weapon = (P.weapon - 1 + weapons.length) % weapons.length;
     if (code === 'KeyV') activateDomainExpansion();
-
-    // Konami code: ↑↑↓↓←→←→ B A = skip to final boss
-    var km = { ArrowUp:'u', ArrowDown:'d', ArrowLeft:'l', ArrowRight:'r', KeyB:'b', KeyA:'a' };
-    if (km[code]) {
-        konamiBuffer.push(km[code]);
-        if (konamiBuffer.length > 10) konamiBuffer.shift();
-        if (!konamiDone && konamiBuffer.join('').indexOf('uuddlrlrba') !== -1) {
-            konamiDone = true;
-            skipToBoss();
-        }
-    }
-}
-
-function skipToBoss() {
-    // Complete all missions except the boss one
-    for (var i = 0; i < missions.length - 1; i++) {
-        missions[i].done = true;
-    }
-    curMission = missions.length - 1;
-    P.money += 10000;
-    P.lv = 10;
-    P.mhp = 500; P.hp = 500;
-    P.msp = 200; P.sp = 200;
-    cursedEnergy = 200;
-    domainExpansions = 2;
-    jewelsCollected = 3;
-    // Hide all portals and jewels
-    portals.forEach(function(p) { p.active = false; });
-    jewels.forEach(function(j) { j.collected = true; });
-    notify('⚡ KONAMI CODE ⚡', 'Skipping to FINAL BOSS! Full power!');
-    msg('All missions skipped. The Mesh Master awaits!');
-    spawnBoss();
-    // Teleport player near boss
-    P.x = 5400;
-    updateHUD();
-    updateQuest();
 }
 
 // === START ===
@@ -199,15 +176,15 @@ function generateWorld() {
 
     // NPCs
     npcs.push({ x: 200, y: H - 80 - 56, name: 'Master Kai', portrait: '🥋', color: '#4488ff',
-        lines: ["The Mesh chose you. You're the one.", "Head east. Enemies are everywhere.", "Use your blade wisely. Or don't. You're OP."] });
+        lines: ["The Mesh chose you... but you must earn its full power.", "Four portals. Four realms. Each one harder than the last.", "Train hard. The Mesh Master waits at the end of everything."] });
     npcs.push({ x: 1800, y: H - 80 - 56, name: 'Shadow', portrait: '🥷', color: '#9944ff',
-        lines: ["I've been watching you...", "The gangs are scared. Good.", "There's a race to the docks. Prove your speed."] });
+        lines: ["The desert portal is next. It's no joke in there.", "I lost 3 men to the Void. You survived it alone. Impressive.", "The Blade Queen guards the path forward. Earn her respect."] });
     npcs.push({ x: 3200, y: H - 80 - 56, name: 'Blade Queen', portrait: '👑', color: '#ff44aa',
-        lines: ["So the Mesh has a new master.", "Show me your power. I want to see it.", "Clear the streets. Then I'll tell you about HIM."] });
+        lines: ["You cleared the desert? Good. The Crystal Caves are worse.", "Twelve of my warriors couldn't finish what you just did.", "The Mesh Master fears you. I can feel it from here."] });
     npcs.push({ x: 4000, y: H - 80 - 56, name: 'Vex', portrait: '🔧', color: '#44ff88',
-        lines: ["Need weapons? You already got 'em all.", "The Mesh Master lives at the end of the city.", "He's been waiting for someone like you. Be ready."] });
+        lines: ["The Crystal Caves change people. You look different.", "Your weapons are maxed but your spirit needs more.", "The Oracle knows the truth about the Mesh Master. Find her."] });
     npcs.push({ x: 4800, y: H - 80 - 56, name: 'Oracle', portrait: '🔮', color: '#ffaa44',
-        lines: ["The Mesh Master created the Mesh... then lost it.", "He wants it back. He will fight you for it.", "Go east to the arena. End this."] });
+        lines: ["The Mesh Master was once human... like you.", "He created the Mesh to rule, but it rejected him.", "One final portal remains. The Infinite Abyss. Then... him."] });
 
     // Enemies
     for (var e = 0; e < 40; e++) {
@@ -215,10 +192,10 @@ function generateWorld() {
         enemies.push(makeEnemy(ex, randomFrom(['thug','ninja','heavy'])));
     }
 
-    // Portals (glowing gates you walk into - transport to different lands)
+    // Portals (glowing gates - only visible when their quest is active)
     portals.push({ x: 700, y: H - 80 - 80, w: 40, h: 80, color: '#aa44ff', name: 'Cursed Portal', active: true, id: 0, biome: 'void' });
     portals.push({ x: 2400, y: H - 80 - 80, w: 40, h: 80, color: '#ff2244', name: 'Void Gate', active: true, id: 1, biome: 'desert' });
-    portals.push({ x: 3600, y: H - 80 - 80, w: 40, h: 80, color: '#4488ff', name: 'Cursed Surge', active: true, id: 2, biome: 'crystal' });
+    portals.push({ x: 3600, y: H - 80 - 80, w: 40, h: 80, color: '#4488ff', name: 'Crystal Depths', active: true, id: 2, biome: 'crystal' });
     portals.push({ x: 5000, y: H - 80 - 80, w: 40, h: 80, color: '#f0c040', name: 'Infinite Abyss', active: true, id: 3, biome: 'abyss' });
 
     // Miraculous Jewels (floating collectibles)
@@ -640,7 +617,7 @@ function spawnBoss() {
     boss = {
         x: 5600, y: H - 80 - 90,
         w: 60, h: 90,
-        hp: 2000, mhp: 2000,
+        hp: 3000, mhp: 3000,
         phase: 1, // 1, 2, 3 (gets harder)
         facing: -1,
         state: 'idle',
@@ -1030,6 +1007,10 @@ function draw() {
     // Portals
     portals.forEach(function(portal) {
         if (!portal.active) return;
+        // Only show if current mission requires this portal
+        var m = missions[curMission];
+        var isRelevant = m && m.portal !== undefined && m.portal === portal.id;
+        if (!isRelevant) return;
         // Glow
         ctx.shadowBlur = 20;
         ctx.shadowColor = portal.color;
@@ -1060,6 +1041,10 @@ function draw() {
     // Jewels
     jewels.forEach(function(jewel) {
         if (jewel.collected) return;
+        // Only show if current mission requires this jewel
+        var m = missions[curMission];
+        var isRelevant = m && m.jewel !== undefined && m.jewel === jewel.id;
+        if (!isRelevant) return;
         var jy = jewel.y + Math.sin(time * 2 + jewel.x) * 8;
         // Glow
         ctx.shadowBlur = 15;
@@ -1292,7 +1277,13 @@ function updateHUD() {
 }
 function updateQuest() {
     var m = missions[curMission];
-    document.getElementById('quest-box').innerHTML = m ? '<b style="color:#f0c040">' + m.t + '</b><br>' + m.d : '<b style="color:#4f4">ALL COMPLETE</b>';
+    var actNames = { 1: 'ACT 1: THE AWAKENING', 2: 'ACT 2: THE CURSED DESERT', 3: 'ACT 3: CRYSTAL CAVES', 4: 'ACT 4: INFINITE ABYSS', 5: 'ACT 5: FINAL BATTLE' };
+    if (m) {
+        var actLabel = actNames[m.act] || '';
+        document.getElementById('quest-box').innerHTML = '<span style="color:#888;font-size:8px">' + actLabel + '</span><br><b style="color:#f0c040">' + m.t + '</b><br>' + m.d + '<br><span style="color:#666;font-size:9px">' + (curMission + 1) + '/' + missions.length + '</span>';
+    } else {
+        document.getElementById('quest-box').innerHTML = '<b style="color:#4f4">ALL COMPLETE - YOU WIN</b>';
+    }
 }
 function updateCombo() {
     var el = document.getElementById('combo-counter');
